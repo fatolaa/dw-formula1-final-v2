@@ -1,0 +1,66 @@
+{
+	"name": "df_bronze_results",
+	"properties": {
+		"folder": {
+			"name": "Bronze"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_results_csv",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "bronze_results",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"\t\tresultId as string,",
+				"\t\traceId as string,",
+				"\t\tdriverId as string,",
+				"\t\tconstructorId as string,",
+				"\t\tnumber as string,",
+				"\t\tgrid as string,",
+				"\t\tposition as string,",
+				"\t\tpositionText as string,",
+				"\t\tpositionOrder as string,",
+				"\t\tpoints as string,",
+				"\t\tlaps as string,",
+				"\t\ttime as string,",
+				"\t\tmilliseconds as string,",
+				"\t\tfastestLap as string,",
+				"\t\trank as string,",
+				"\t\tfastestLapTime as string,",
+				"\t\tfastestLapSpeed as string,",
+				"\t\tstatusId as string",
+				"\t),",
+				"\tallowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tignoreNoFilesFound: false) ~> source1",
+				"source1 sink(allowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tdeletable: false,",
+				"\tinsertable: true,",
+				"\tupdateable: false,",
+				"\tupsertable: false,",
+				"\ttruncate: true,",
+				"\tformat: 'table',",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true,",
+				"\terrorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}
