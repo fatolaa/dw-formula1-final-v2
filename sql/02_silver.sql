@@ -11,7 +11,8 @@ CREATE TABLE silver.circuits (
     lat            FLOAT,
     lng            FLOAT,
     alt            INT,
-    url            VARCHAR(200)
+    url            VARCHAR(200),
+    ubicacion      VARCHAR(200)
 );
 
 CREATE TABLE silver.constructors (
@@ -19,7 +20,8 @@ CREATE TABLE silver.constructors (
     constructorRef VARCHAR(50),
     name           VARCHAR(100),
     nationality    VARCHAR(50),
-    url            VARCHAR(200)
+    url            VARCHAR(200),
+    nombre_nacionalidad VARCHAR(200)
 );
 
 CREATE TABLE silver.drivers (
@@ -31,12 +33,16 @@ CREATE TABLE silver.drivers (
     surname        VARCHAR(50),
     dob            DATE,
     nationality    VARCHAR(50),
-    url            VARCHAR(200)
+    url            VARCHAR(200),
+    nombre_completo VARCHAR(100),
+    anio_nacimiento INT,
+    decada_nacimiento INT
 );
 
 CREATE TABLE silver.status (
     statusId       INT,
-    status         VARCHAR(100)
+    status         VARCHAR(100),
+    categoria      VARCHAR(30)
 );
 
 CREATE TABLE silver.races (
@@ -47,7 +53,10 @@ CREATE TABLE silver.races (
     name           VARCHAR(100),
     date           DATE,
     time           TIME,
-    url            VARCHAR(200)
+    url            VARCHAR(200),
+    nombre_completo VARCHAR(150),
+    mes            INT,
+    anio_mes       VARCHAR(10)
 );
 
 CREATE TABLE silver.pit_stops (
@@ -57,7 +66,9 @@ CREATE TABLE silver.pit_stops (
     lap            INT,
     time           TIME,
     duration_seg   FLOAT,
-    milliseconds   INT
+    milliseconds   INT,
+    duracion_ms_seg FLOAT,
+    es_parada_lenta INT
 );
 
 CREATE TABLE silver.results (
@@ -78,5 +89,8 @@ CREATE TABLE silver.results (
     rank           INT,
     fastestLapTime VARCHAR(30),
     fastestLapSpeed FLOAT,
-    statusId       INT
+    statusId       INT,
+    es_ganador     INT,
+    es_podio       INT,
+    termino_carrera INT
 );
