@@ -46,6 +46,18 @@
 			{
 				"name": "url",
 				"type": "varchar"
+			},
+			{
+				"name": "nombre_completo",
+				"type": "varchar"
+			},
+			{
+				"name": "anio_nacimiento",
+				"type": "int"
+			},
+			{
+				"name": "decada_nacimiento",
+				"type": "int"
 			}
 		],
 		"typeProperties": {

@@ -32,6 +32,12 @@
 					"name": "derivedColumn2"
 				},
 				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
+				},
+				{
 					"name": "window1"
 				},
 				{
@@ -65,10 +71,18 @@
 				"\tsurname = iif(surname == '\\\\N', toString(null()), surname),",
 				"\tdob = iif(dob == '\\\\N', toString(null()), dob),",
 				"\tnationality = iif(nationality == '\\\\N', toString(null()), nationality)) ~> derivedColumn1",
-				"derivedColumn1 derive(driverId = toInteger(driverId),",
+				"derivedColumn1 derive(driverRef = trim(driverRef),",
+				"\tcode = upper(trim(code)),",
+				"\tforename = trim(forename),",
+				"\tsurname = trim(surname),",
+				"\tnationality = trim(nationality)) ~> derivedColumn2",
+				"derivedColumn2 derive(driverId = toInteger(driverId),",
 				"\tnumber = toInteger(number),",
-				"\tdob = toDate(dob, 'yyyy-MM-dd')) ~> derivedColumn2",
-				"derivedColumn2 window(over(driverId),",
+				"\tdob = toDate(dob, 'yyyy-MM-dd')) ~> derivedColumn3",
+				"derivedColumn3 derive(nombre_completo = concat(forename, ' ', surname),",
+				"\tanio_nacimiento = year(dob),",
+				"\tdecada_nacimiento = toInteger(floor(year(dob) / 10) * 10)) ~> derivedColumn4",
+				"derivedColumn4 window(over(driverId),",
 				"\tasc(driverId, true),",
 				"\trn = rowNumber()) ~> window1",
 				"window1 filter(rn == 1) ~> filter1",
@@ -81,7 +95,10 @@
 				"\t\tsurname,",
 				"\t\tdob,",
 				"\t\tnationality,",
-				"\t\turl",
+				"\t\turl,",
+				"\t\tnombre_completo,",
+				"\t\tanio_nacimiento,",
+				"\t\tdecada_nacimiento",
 				"\t),",
 				"\tskipDuplicateMapInputs: true,",
 				"\tskipDuplicateMapOutputs: true) ~> select1",
