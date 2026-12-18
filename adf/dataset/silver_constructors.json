@@ -30,6 +30,10 @@
 			{
 				"name": "url",
 				"type": "varchar"
+			},
+			{
+				"name": "nombre_nacionalidad",
+				"type": "varchar"
 			}
 		],
 		"typeProperties": {

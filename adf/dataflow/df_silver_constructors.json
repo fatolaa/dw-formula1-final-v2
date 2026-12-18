@@ -30,6 +30,12 @@
 				},
 				{
 					"name": "derivedColumn2"
+				},
+				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
 				}
 			],
 			"scriptLines": [
@@ -48,8 +54,12 @@
 				"\tconstructorRef = iif(constructorRef == '\\\\N', toString(null()), constructorRef),",
 				"\tname = iif(name == '\\\\N', toString(null()), name),",
 				"\tnationality = iif(nationality == '\\\\N', toString(null()), nationality)) ~> derivedColumn1",
-				"derivedColumn1 derive(constructorId = toInteger(constructorId)) ~> derivedColumn2",
-				"derivedColumn2 sink(allowSchemaDrift: true,",
+				"derivedColumn1 derive(constructorRef = trim(constructorRef),",
+				"\tname = trim(name),",
+				"\tnationality = trim(nationality)) ~> derivedColumn2",
+				"derivedColumn2 derive(constructorId = toInteger(constructorId)) ~> derivedColumn3",
+				"derivedColumn3 derive(nombre_nacionalidad = concat(name, ' (', nationality, ')')) ~> derivedColumn4",
+				"derivedColumn4 sink(allowSchemaDrift: true,",
 				"\tvalidateSchema: false,",
 				"\tdeletable: false,",
 				"\tinsertable: true,",
