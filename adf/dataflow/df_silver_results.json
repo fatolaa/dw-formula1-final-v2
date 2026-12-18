@@ -1,0 +1,142 @@
+{
+	"name": "df_silver_results",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_results",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_results",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				},
+				{
+					"name": "window1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "select1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"\t\tresultId as string,",
+				"\t\traceId as string,",
+				"\t\tdriverId as string,",
+				"\t\tconstructorId as string,",
+				"\t\tnumber as string,",
+				"\t\tgrid as string,",
+				"\t\tposition as string,",
+				"\t\tpositionText as string,",
+				"\t\tpositionOrder as string,",
+				"\t\tpoints as string,",
+				"\t\tlaps as string,",
+				"\t\ttime as string,",
+				"\t\tmilliseconds as string,",
+				"\t\tfastestLap as string,",
+				"\t\trank as string,",
+				"\t\tfastestLapTime as string,",
+				"\t\tfastestLapSpeed as string,",
+				"\t\tstatusId as string",
+				"\t),",
+				"\tallowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tisolationLevel: 'READ_UNCOMMITTED',",
+				"\tformat: 'table') ~> source1",
+				"source1 derive(resultId = iif(resultId == '\\\\N', toString(null()), resultId),",
+				"\traceId = iif(raceId == '\\\\N', toString(null()), raceId),",
+				"\tdriverId = iif(driverId == '\\\\N', toString(null()), driverId),",
+				"\tconstructorId = iif(constructorId == '\\\\N', toString(null()), constructorId),",
+				"\tnumber = iif(number == '\\\\N', toString(null()), number),",
+				"\tgrid = iif(grid == '\\\\N', toString(null()), grid),",
+				"\tposition = iif(position == '\\\\N', toString(null()), position),",
+				"\tpositionText = iif(positionText == '\\\\N', toString(null()), positionText),",
+				"\tpositionOrder = iif(positionOrder == '\\\\N', toString(null()), positionOrder),",
+				"\tpoints = iif(points == '\\\\N', toString(null()), points),",
+				"\tlaps = iif(laps == '\\\\N', toString(null()), laps),",
+				"\ttime = iif(time == '\\\\N', toString(null()), time),",
+				"\tmilliseconds = iif(milliseconds == '\\\\N', toString(null()), milliseconds),",
+				"\tfastestLap = iif(fastestLap == '\\\\N', toString(null()), fastestLap),",
+				"\trank = iif(rank == '\\\\N', toString(null()), rank),",
+				"\tfastestLapTime = iif(fastestLapTime == '\\\\N', toString(null()), fastestLapTime),",
+				"\tfastestLapSpeed = iif(fastestLapSpeed == '\\\\N', toString(null()), fastestLapSpeed),",
+				"\tstatusId = iif(statusId == '\\\\N', toString(null()), statusId)) ~> derivedColumn1",
+				"derivedColumn1 derive(resultId = toInteger(resultId),",
+				"\traceId = toInteger(raceId),",
+				"\tdriverId = toInteger(driverId),",
+				"\tconstructorId = toInteger(constructorId),",
+				"\tnumber = toInteger(number),",
+				"\tgrid = toInteger(grid),",
+				"\tposition = toInteger(position),",
+				"\tpositionOrder = toInteger(positionOrder),",
+				"\tpoints = toDouble(points),",
+				"\tlaps = toInteger(laps),",
+				"\tmilliseconds = toInteger(milliseconds),",
+				"\tfastestLap = toInteger(fastestLap),",
+				"\trank = toInteger(rank),",
+				"\tfastestLapSpeed = toDouble(fastestLapSpeed),",
+				"\tstatusId = toInteger(statusId)) ~> derivedColumn2",
+				"derivedColumn2 window(over(resultId),",
+				"\tasc(resultId, true),",
+				"\trn = rowNumber()) ~> window1",
+				"window1 filter(rn == 1 && (isNull(points) || points >= 0)) ~> filter1",
+				"filter1 select(mapColumn(",
+				"\t\tresultId,",
+				"\t\traceId,",
+				"\t\tdriverId,",
+				"\t\tconstructorId,",
+				"\t\tnumber,",
+				"\t\tgrid,",
+				"\t\tposition,",
+				"\t\tpositionText,",
+				"\t\tpositionOrder,",
+				"\t\tpoints,",
+				"\t\tlaps,",
+				"\t\ttime,",
+				"\t\tmilliseconds,",
+				"\t\tfastestLap,",
+				"\t\trank,",
+				"\t\tfastestLapTime,",
+				"\t\tfastestLapSpeed,",
+				"\t\tstatusId",
+				"\t),",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tdeletable: false,",
+				"\tinsertable: true,",
+				"\tupdateable: false,",
+				"\tupsertable: false,",
+				"\ttruncate: true,",
+				"\tformat: 'table',",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true,",
+				"\terrorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}

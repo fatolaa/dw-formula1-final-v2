@@ -1,0 +1,92 @@
+{
+	"name": "silver_results",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "resultId",
+				"type": "int"
+			},
+			{
+				"name": "raceId",
+				"type": "int"
+			},
+			{
+				"name": "driverId",
+				"type": "int"
+			},
+			{
+				"name": "constructorId",
+				"type": "int"
+			},
+			{
+				"name": "number",
+				"type": "int"
+			},
+			{
+				"name": "grid",
+				"type": "int"
+			},
+			{
+				"name": "position",
+				"type": "int"
+			},
+			{
+				"name": "positionText",
+				"type": "varchar"
+			},
+			{
+				"name": "positionOrder",
+				"type": "int"
+			},
+			{
+				"name": "points",
+				"type": "float"
+			},
+			{
+				"name": "laps",
+				"type": "int"
+			},
+			{
+				"name": "time",
+				"type": "varchar"
+			},
+			{
+				"name": "milliseconds",
+				"type": "int"
+			},
+			{
+				"name": "fastestLap",
+				"type": "int"
+			},
+			{
+				"name": "rank",
+				"type": "int"
+			},
+			{
+				"name": "fastestLapTime",
+				"type": "varchar"
+			},
+			{
+				"name": "fastestLapSpeed",
+				"type": "float"
+			},
+			{
+				"name": "statusId",
+				"type": "int"
+			}
+		],
+		"typeProperties": {
+			"schema": "silver",
+			"table": "results"
+		}
+	}
+}
