@@ -1,0 +1,55 @@
+{
+	"name": "df_bronze_pit_stops",
+	"properties": {
+		"folder": {
+			"name": "Bronze"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_pit_stops_csv",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "bronze_pit_stops",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"\t\traceId as string,",
+				"\t\tdriverId as string,",
+				"\t\tstop as string,",
+				"\t\tlap as string,",
+				"\t\ttime as string,",
+				"\t\tduration as string,",
+				"\t\tmilliseconds as string",
+				"\t),",
+				"\tallowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tignoreNoFilesFound: false) ~> source1",
+				"source1 sink(allowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tdeletable: false,",
+				"\tinsertable: true,",
+				"\tupdateable: false,",
+				"\tupsertable: false,",
+				"\ttruncate: true,",
+				"\tformat: 'table',",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true,",
+				"\terrorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}
