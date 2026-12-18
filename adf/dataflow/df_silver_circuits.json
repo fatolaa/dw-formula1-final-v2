@@ -30,6 +30,12 @@
 				},
 				{
 					"name": "derivedColumn2"
+				},
+				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
 				}
 			],
 			"scriptLines": [
@@ -56,11 +62,16 @@
 				"\tlat = iif(lat == '\\\\N', toString(null()), lat),",
 				"\tlng = iif(lng == '\\\\N', toString(null()), lng),",
 				"\talt = iif(alt == '\\\\N', toString(null()), alt)) ~> derivedColumn1",
-				"derivedColumn1 derive(circuitId = toInteger(circuitId),",
+				"derivedColumn1 derive(circuitRef = trim(circuitRef),",
+				"\tname = trim(name),",
+				"\tlocation = trim(location),",
+				"\tcountry = trim(country)) ~> derivedColumn2",
+				"derivedColumn2 derive(circuitId = toInteger(circuitId),",
 				"\tlat = toDouble(lat),",
 				"\tlng = toDouble(lng),",
-				"\talt = toInteger(alt)) ~> derivedColumn2",
-				"derivedColumn2 sink(allowSchemaDrift: true,",
+				"\talt = toInteger(alt)) ~> derivedColumn3",
+				"derivedColumn3 derive(ubicacion = concat(location, ', ', country)) ~> derivedColumn4",
+				"derivedColumn4 sink(allowSchemaDrift: true,",
 				"\tvalidateSchema: false,",
 				"\tdeletable: false,",
 				"\tinsertable: true,",

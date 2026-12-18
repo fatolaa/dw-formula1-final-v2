@@ -46,6 +46,10 @@
 			{
 				"name": "url",
 				"type": "varchar"
+			},
+			{
+				"name": "ubicacion",
+				"type": "varchar"
 			}
 		],
 		"typeProperties": {
