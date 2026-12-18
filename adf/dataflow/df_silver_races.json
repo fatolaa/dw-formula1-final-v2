@@ -1,0 +1,111 @@
+{
+	"name": "df_silver_races",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_races",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_races",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				},
+				{
+					"name": "select1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"\t\traceId as string,",
+				"\t\tyear as string,",
+				"\t\tround as string,",
+				"\t\tcircuitId as string,",
+				"\t\tname as string,",
+				"\t\tdate as string,",
+				"\t\ttime as string,",
+				"\t\turl as string,",
+				"\t\tfp1_date as string,",
+				"\t\tfp1_time as string,",
+				"\t\tfp2_date as string,",
+				"\t\tfp2_time as string,",
+				"\t\tfp3_date as string,",
+				"\t\tfp3_time as string,",
+				"\t\tquali_date as string,",
+				"\t\tquali_time as string,",
+				"\t\tsprint_date as string,",
+				"\t\tsprint_time as string",
+				"\t),",
+				"\tallowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tisolationLevel: 'READ_UNCOMMITTED',",
+				"\tformat: 'table') ~> source1",
+				"source1 derive(raceId = iif(raceId == '\\\\N', toString(null()), raceId),",
+				"\tyear = iif(year == '\\\\N', toString(null()), year),",
+				"\tround = iif(round == '\\\\N', toString(null()), round),",
+				"\tcircuitId = iif(circuitId == '\\\\N', toString(null()), circuitId),",
+				"\tname = iif(name == '\\\\N', toString(null()), name),",
+				"\tdate = iif(date == '\\\\N', toString(null()), date),",
+				"\ttime = iif(time == '\\\\N', toString(null()), time),",
+				"\tfp1_date = iif(fp1_date == '\\\\N', toString(null()), fp1_date),",
+				"\tfp1_time = iif(fp1_time == '\\\\N', toString(null()), fp1_time),",
+				"\tfp2_date = iif(fp2_date == '\\\\N', toString(null()), fp2_date),",
+				"\tfp2_time = iif(fp2_time == '\\\\N', toString(null()), fp2_time),",
+				"\tfp3_date = iif(fp3_date == '\\\\N', toString(null()), fp3_date),",
+				"\tfp3_time = iif(fp3_time == '\\\\N', toString(null()), fp3_time),",
+				"\tquali_date = iif(quali_date == '\\\\N', toString(null()), quali_date),",
+				"\tquali_time = iif(quali_time == '\\\\N', toString(null()), quali_time),",
+				"\tsprint_date = iif(sprint_date == '\\\\N', toString(null()), sprint_date),",
+				"\tsprint_time = iif(sprint_time == '\\\\N', toString(null()), sprint_time)) ~> derivedColumn1",
+				"derivedColumn1 derive(raceId = toInteger(raceId),",
+				"\tyear = toInteger(year),",
+				"\tround = toInteger(round),",
+				"\tcircuitId = toInteger(circuitId),",
+				"\tdate = toDate(date, 'yyyy-MM-dd')) ~> derivedColumn2",
+				"derivedColumn2 select(mapColumn(",
+				"\t\traceId,",
+				"\t\tyear,",
+				"\t\tround,",
+				"\t\tcircuitId,",
+				"\t\tname,",
+				"\t\tdate,",
+				"\t\ttime,",
+				"\t\turl",
+				"\t),",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tdeletable: false,",
+				"\tinsertable: true,",
+				"\tupdateable: false,",
+				"\tupsertable: false,",
+				"\ttruncate: true,",
+				"\tformat: 'table',",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true,",
+				"\terrorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}
