@@ -18,6 +18,10 @@
 			{
 				"name": "status",
 				"type": "varchar"
+			},
+			{
+				"name": "categoria",
+				"type": "varchar"
 			}
 		],
 		"typeProperties": {

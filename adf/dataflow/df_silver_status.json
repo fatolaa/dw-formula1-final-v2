@@ -30,6 +30,12 @@
 				},
 				{
 					"name": "derivedColumn2"
+				},
+				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
 				}
 			],
 			"scriptLines": [
@@ -43,8 +49,10 @@
 				"\tformat: 'table') ~> source1",
 				"source1 derive(statusId = iif(statusId == '\\\\N', toString(null()), statusId),",
 				"\tstatus = iif(status == '\\\\N', toString(null()), status)) ~> derivedColumn1",
-				"derivedColumn1 derive(statusId = toInteger(statusId)) ~> derivedColumn2",
-				"derivedColumn2 sink(allowSchemaDrift: true,",
+				"derivedColumn1 derive(status = trim(status)) ~> derivedColumn2",
+				"derivedColumn2 derive(statusId = toInteger(statusId)) ~> derivedColumn3",
+				"derivedColumn3 derive(categoria = iif(status == 'Finished', 'Termino', iif(startsWith(status, '+'), 'Vuelta perdida', 'Abandono'))) ~> derivedColumn4",
+				"derivedColumn4 sink(allowSchemaDrift: true,",
 				"\tvalidateSchema: false,",
 				"\tdeletable: false,",
 				"\tinsertable: true,",
