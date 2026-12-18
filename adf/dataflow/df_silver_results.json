@@ -32,6 +32,12 @@
 					"name": "derivedColumn2"
 				},
 				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
+				},
+				{
 					"name": "window1"
 				},
 				{
@@ -84,7 +90,10 @@
 				"\tfastestLapTime = iif(fastestLapTime == '\\\\N', toString(null()), fastestLapTime),",
 				"\tfastestLapSpeed = iif(fastestLapSpeed == '\\\\N', toString(null()), fastestLapSpeed),",
 				"\tstatusId = iif(statusId == '\\\\N', toString(null()), statusId)) ~> derivedColumn1",
-				"derivedColumn1 derive(resultId = toInteger(resultId),",
+				"derivedColumn1 derive(positionText = trim(positionText),",
+				"\ttime = trim(time),",
+				"\tfastestLapTime = trim(fastestLapTime)) ~> derivedColumn2",
+				"derivedColumn2 derive(resultId = toInteger(resultId),",
 				"\traceId = toInteger(raceId),",
 				"\tdriverId = toInteger(driverId),",
 				"\tconstructorId = toInteger(constructorId),",
@@ -98,8 +107,11 @@
 				"\tfastestLap = toInteger(fastestLap),",
 				"\trank = toInteger(rank),",
 				"\tfastestLapSpeed = toDouble(fastestLapSpeed),",
-				"\tstatusId = toInteger(statusId)) ~> derivedColumn2",
-				"derivedColumn2 window(over(resultId),",
+				"\tstatusId = toInteger(statusId)) ~> derivedColumn3",
+				"derivedColumn3 derive(es_ganador = iif(!isNull(position) && position == 1, 1, 0),",
+				"\tes_podio = iif(!isNull(position) && position >= 1 && position <= 3, 1, 0),",
+				"\ttermino_carrera = iif(isNull(position), 0, 1)) ~> derivedColumn4",
+				"derivedColumn4 window(over(resultId),",
 				"\tasc(resultId, true),",
 				"\trn = rowNumber()) ~> window1",
 				"window1 filter(rn == 1 && (isNull(points) || points >= 0)) ~> filter1",
@@ -121,7 +133,10 @@
 				"\t\trank,",
 				"\t\tfastestLapTime,",
 				"\t\tfastestLapSpeed,",
-				"\t\tstatusId",
+				"\t\tstatusId,",
+				"\t\tes_ganador,",
+				"\t\tes_podio,",
+				"\t\ttermino_carrera",
 				"\t),",
 				"\tskipDuplicateMapInputs: true,",
 				"\tskipDuplicateMapOutputs: true) ~> select1",

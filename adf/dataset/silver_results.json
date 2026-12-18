@@ -82,6 +82,18 @@
 			{
 				"name": "statusId",
 				"type": "int"
+			},
+			{
+				"name": "es_ganador",
+				"type": "int"
+			},
+			{
+				"name": "es_podio",
+				"type": "int"
+			},
+			{
+				"name": "termino_carrera",
+				"type": "int"
 			}
 		],
 		"typeProperties": {
