@@ -1,0 +1,102 @@
+{
+	"name": "df_silver_drivers",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_drivers",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_drivers",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				},
+				{
+					"name": "window1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "select1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"\t\tdriverId as string,",
+				"\t\tdriverRef as string,",
+				"\t\tnumber as string,",
+				"\t\tcode as string,",
+				"\t\tforename as string,",
+				"\t\tsurname as string,",
+				"\t\tdob as string,",
+				"\t\tnationality as string,",
+				"\t\turl as string",
+				"\t),",
+				"\tallowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tisolationLevel: 'READ_UNCOMMITTED',",
+				"\tformat: 'table') ~> source1",
+				"source1 derive(driverId = iif(driverId == '\\\\N', toString(null()), driverId),",
+				"\tdriverRef = iif(driverRef == '\\\\N', toString(null()), driverRef),",
+				"\tnumber = iif(number == '\\\\N', toString(null()), number),",
+				"\tcode = iif(code == '\\\\N', toString(null()), code),",
+				"\tforename = iif(forename == '\\\\N', toString(null()), forename),",
+				"\tsurname = iif(surname == '\\\\N', toString(null()), surname),",
+				"\tdob = iif(dob == '\\\\N', toString(null()), dob),",
+				"\tnationality = iif(nationality == '\\\\N', toString(null()), nationality)) ~> derivedColumn1",
+				"derivedColumn1 derive(driverId = toInteger(driverId),",
+				"\tnumber = toInteger(number),",
+				"\tdob = toDate(dob, 'yyyy-MM-dd')) ~> derivedColumn2",
+				"derivedColumn2 window(over(driverId),",
+				"\tasc(driverId, true),",
+				"\trn = rowNumber()) ~> window1",
+				"window1 filter(rn == 1) ~> filter1",
+				"filter1 select(mapColumn(",
+				"\t\tdriverId,",
+				"\t\tdriverRef,",
+				"\t\tnumber,",
+				"\t\tcode,",
+				"\t\tforename,",
+				"\t\tsurname,",
+				"\t\tdob,",
+				"\t\tnationality,",
+				"\t\turl",
+				"\t),",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tdeletable: false,",
+				"\tinsertable: true,",
+				"\tupdateable: false,",
+				"\tupsertable: false,",
+				"\ttruncate: true,",
+				"\tformat: 'table',",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true,",
+				"\terrorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}
