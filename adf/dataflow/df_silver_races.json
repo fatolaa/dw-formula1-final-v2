@@ -32,6 +32,12 @@
 					"name": "derivedColumn2"
 				},
 				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
+				},
+				{
 					"name": "select1"
 				}
 			],
@@ -77,12 +83,16 @@
 				"\tquali_time = iif(quali_time == '\\\\N', toString(null()), quali_time),",
 				"\tsprint_date = iif(sprint_date == '\\\\N', toString(null()), sprint_date),",
 				"\tsprint_time = iif(sprint_time == '\\\\N', toString(null()), sprint_time)) ~> derivedColumn1",
-				"derivedColumn1 derive(raceId = toInteger(raceId),",
+				"derivedColumn1 derive(name = trim(name)) ~> derivedColumn2",
+				"derivedColumn2 derive(raceId = toInteger(raceId),",
 				"\tyear = toInteger(year),",
 				"\tround = toInteger(round),",
 				"\tcircuitId = toInteger(circuitId),",
-				"\tdate = toDate(date, 'yyyy-MM-dd')) ~> derivedColumn2",
-				"derivedColumn2 select(mapColumn(",
+				"\tdate = toDate(date, 'yyyy-MM-dd')) ~> derivedColumn3",
+				"derivedColumn3 derive(nombre_completo = concat(toString(year), ' ', name),",
+				"\tmes = month(date),",
+				"\tanio_mes = concat(toString(year), '-', lpad(toString(month(date)), 2, '0'))) ~> derivedColumn4",
+				"derivedColumn4 select(mapColumn(",
 				"\t\traceId,",
 				"\t\tyear,",
 				"\t\tround,",
@@ -90,7 +100,10 @@
 				"\t\tname,",
 				"\t\tdate,",
 				"\t\ttime,",
-				"\t\turl",
+				"\t\turl,",
+				"\t\tnombre_completo,",
+				"\t\tmes,",
+				"\t\tanio_mes",
 				"\t),",
 				"\tskipDuplicateMapInputs: true,",
 				"\tskipDuplicateMapOutputs: true) ~> select1",

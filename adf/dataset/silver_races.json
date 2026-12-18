@@ -42,6 +42,18 @@
 			{
 				"name": "url",
 				"type": "varchar"
+			},
+			{
+				"name": "nombre_completo",
+				"type": "varchar"
+			},
+			{
+				"name": "mes",
+				"type": "int"
+			},
+			{
+				"name": "anio_mes",
+				"type": "varchar"
 			}
 		],
 		"typeProperties": {
