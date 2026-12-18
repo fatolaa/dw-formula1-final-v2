@@ -38,6 +38,14 @@
 			{
 				"name": "milliseconds",
 				"type": "int"
+			},
+			{
+				"name": "duracion_ms_seg",
+				"type": "float"
+			},
+			{
+				"name": "es_parada_lenta",
+				"type": "int"
 			}
 		],
 		"typeProperties": {

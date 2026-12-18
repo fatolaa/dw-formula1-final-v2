@@ -32,6 +32,12 @@
 					"name": "derivedColumn2"
 				},
 				{
+					"name": "derivedColumn3"
+				},
+				{
+					"name": "derivedColumn4"
+				},
+				{
 					"name": "window1"
 				},
 				{
@@ -62,13 +68,16 @@
 				"\ttime = iif(time == '\\\\N', toString(null()), time),",
 				"\tduration = iif(duration == '\\\\N', toString(null()), duration),",
 				"\tmilliseconds = iif(milliseconds == '\\\\N', toString(null()), milliseconds)) ~> derivedColumn1",
-				"derivedColumn1 derive(raceId = toInteger(raceId),",
+				"derivedColumn1 derive() ~> derivedColumn2",
+				"derivedColumn2 derive(raceId = toInteger(raceId),",
 				"\tdriverId = toInteger(driverId),",
 				"\tstop = toInteger(stop),",
 				"\tlap = toInteger(lap),",
 				"\tduration_seg = toDouble(duration),",
-				"\tmilliseconds = toInteger(milliseconds)) ~> derivedColumn2",
-				"derivedColumn2 window(over(raceId, driverId, stop),",
+				"\tmilliseconds = toInteger(milliseconds)) ~> derivedColumn3",
+				"derivedColumn3 derive(duracion_ms_seg = toDouble(milliseconds) / 1000,",
+				"\tes_parada_lenta = iif(!isNull(duration_seg) && duration_seg > 30, 1, 0)) ~> derivedColumn4",
+				"derivedColumn4 window(over(raceId, driverId, stop),",
 				"\tasc(raceId, true), asc(driverId, true), asc(stop, true),",
 				"\trn = rowNumber()) ~> window1",
 				"window1 filter(rn == 1) ~> filter1",
@@ -79,7 +88,9 @@
 				"\t\tlap,",
 				"\t\ttime,",
 				"\t\tduration_seg,",
-				"\t\tmilliseconds",
+				"\t\tmilliseconds,",
+				"\t\tduracion_ms_seg,",
+				"\t\tes_parada_lenta",
 				"\t),",
 				"\tskipDuplicateMapInputs: true,",
 				"\tskipDuplicateMapOutputs: true) ~> select1",
