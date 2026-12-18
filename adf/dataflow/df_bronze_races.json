@@ -1,0 +1,66 @@
+{
+	"name": "df_bronze_races",
+	"properties": {
+		"folder": {
+			"name": "Bronze"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_races_csv",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "bronze_races",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"\t\traceId as string,",
+				"\t\tyear as string,",
+				"\t\tround as string,",
+				"\t\tcircuitId as string,",
+				"\t\tname as string,",
+				"\t\tdate as string,",
+				"\t\ttime as string,",
+				"\t\turl as string,",
+				"\t\tfp1_date as string,",
+				"\t\tfp1_time as string,",
+				"\t\tfp2_date as string,",
+				"\t\tfp2_time as string,",
+				"\t\tfp3_date as string,",
+				"\t\tfp3_time as string,",
+				"\t\tquali_date as string,",
+				"\t\tquali_time as string,",
+				"\t\tsprint_date as string,",
+				"\t\tsprint_time as string",
+				"\t),",
+				"\tallowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tignoreNoFilesFound: false) ~> source1",
+				"source1 sink(allowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tdeletable: false,",
+				"\tinsertable: true,",
+				"\tupdateable: false,",
+				"\tupsertable: false,",
+				"\ttruncate: true,",
+				"\tformat: 'table',",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true,",
+				"\terrorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}
