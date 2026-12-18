@@ -1,0 +1,100 @@
+{
+	"name": "df_silver_pit_stops",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_pit_stops",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_pit_stops",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "derivedColumn2"
+				},
+				{
+					"name": "window1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "select1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"\t\traceId as string,",
+				"\t\tdriverId as string,",
+				"\t\tstop as string,",
+				"\t\tlap as string,",
+				"\t\ttime as string,",
+				"\t\tduration as string,",
+				"\t\tmilliseconds as string",
+				"\t),",
+				"\tallowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tisolationLevel: 'READ_UNCOMMITTED',",
+				"\tformat: 'table') ~> source1",
+				"source1 derive(raceId = iif(raceId == '\\\\N', toString(null()), raceId),",
+				"\tdriverId = iif(driverId == '\\\\N', toString(null()), driverId),",
+				"\tstop = iif(stop == '\\\\N', toString(null()), stop),",
+				"\tlap = iif(lap == '\\\\N', toString(null()), lap),",
+				"\ttime = iif(time == '\\\\N', toString(null()), time),",
+				"\tduration = iif(duration == '\\\\N', toString(null()), duration),",
+				"\tmilliseconds = iif(milliseconds == '\\\\N', toString(null()), milliseconds)) ~> derivedColumn1",
+				"derivedColumn1 derive(raceId = toInteger(raceId),",
+				"\tdriverId = toInteger(driverId),",
+				"\tstop = toInteger(stop),",
+				"\tlap = toInteger(lap),",
+				"\tduration_seg = toDouble(duration),",
+				"\tmilliseconds = toInteger(milliseconds)) ~> derivedColumn2",
+				"derivedColumn2 window(over(raceId, driverId, stop),",
+				"\tasc(raceId, true), asc(driverId, true), asc(stop, true),",
+				"\trn = rowNumber()) ~> window1",
+				"window1 filter(rn == 1) ~> filter1",
+				"filter1 select(mapColumn(",
+				"\t\traceId,",
+				"\t\tdriverId,",
+				"\t\tstop,",
+				"\t\tlap,",
+				"\t\ttime,",
+				"\t\tduration_seg,",
+				"\t\tmilliseconds",
+				"\t),",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"\tvalidateSchema: false,",
+				"\tdeletable: false,",
+				"\tinsertable: true,",
+				"\tupdateable: false,",
+				"\tupsertable: false,",
+				"\ttruncate: true,",
+				"\tformat: 'table',",
+				"\tskipDuplicateMapInputs: true,",
+				"\tskipDuplicateMapOutputs: true,",
+				"\terrorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"name": "silver_pit_stops",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "raceId",
+				"type": "int"
+			},
+			{
+				"name": "driverId",
+				"type": "int"
+			},
+			{
+				"name": "stop",
+				"type": "int"
+			},
+			{
+				"name": "lap",
+				"type": "int"
+			},
+			{
+				"name": "time",
+				"type": "time"
+			},
+			{
+				"name": "duration_seg",
+				"type": "float"
+			},
+			{
+				"name": "milliseconds",
+				"type": "int"
+			}
+		],
+		"typeProperties": {
+			"schema": "silver",
+			"table": "pit_stops"
+		}
+	}
+}
