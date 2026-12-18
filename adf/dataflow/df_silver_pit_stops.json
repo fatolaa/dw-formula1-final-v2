@@ -68,7 +68,7 @@
 				"\ttime = iif(time == '\\\\N', toString(null()), time),",
 				"\tduration = iif(duration == '\\\\N', toString(null()), duration),",
 				"\tmilliseconds = iif(milliseconds == '\\\\N', toString(null()), milliseconds)) ~> derivedColumn1",
-				"derivedColumn1 derive() ~> derivedColumn2",
+				"derivedColumn1 derive(time = trim(time)) ~> derivedColumn2",
 				"derivedColumn2 derive(raceId = toInteger(raceId),",
 				"\tdriverId = toInteger(driverId),",
 				"\tstop = toInteger(stop),",
