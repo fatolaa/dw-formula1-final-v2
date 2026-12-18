@@ -1,0 +1,92 @@
+{
+	"name": "bronze_races",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "raceId",
+				"type": "varchar"
+			},
+			{
+				"name": "year",
+				"type": "varchar"
+			},
+			{
+				"name": "round",
+				"type": "varchar"
+			},
+			{
+				"name": "circuitId",
+				"type": "varchar"
+			},
+			{
+				"name": "name",
+				"type": "varchar"
+			},
+			{
+				"name": "date",
+				"type": "varchar"
+			},
+			{
+				"name": "time",
+				"type": "varchar"
+			},
+			{
+				"name": "url",
+				"type": "varchar"
+			},
+			{
+				"name": "fp1_date",
+				"type": "varchar"
+			},
+			{
+				"name": "fp1_time",
+				"type": "varchar"
+			},
+			{
+				"name": "fp2_date",
+				"type": "varchar"
+			},
+			{
+				"name": "fp2_time",
+				"type": "varchar"
+			},
+			{
+				"name": "fp3_date",
+				"type": "varchar"
+			},
+			{
+				"name": "fp3_time",
+				"type": "varchar"
+			},
+			{
+				"name": "quali_date",
+				"type": "varchar"
+			},
+			{
+				"name": "quali_time",
+				"type": "varchar"
+			},
+			{
+				"name": "sprint_date",
+				"type": "varchar"
+			},
+			{
+				"name": "sprint_time",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": "races"
+		}
+	}
+}
